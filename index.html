@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lilia - Digital Agency</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+</head>
+<body>
+   <div id="loader-wrapper">
+    <div class="loader-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+    <header id="navbar">
+        <nav class="container">
+            <div class="logo">Lilia<span>.</span></div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#bolg">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        </nav>
+    </header>
+
+    <section class="hero container " id="home">
+        <div class="shape-blob"></div> 
+          <div class="shape-ring"></div>
+           <div class="shape-ring ring-left"></div>
+            <div class="hero-content">
+              <div class="welcome-tag" >
+                Welcome To Lilia Agency
+            </div>
+            <h1>Digital Agency With Excellence <span>Services.</span></h1>
+            <div class="hero-btns">
+                <a href="#" class="btn btn-primary">Learn More</a>
+                <a href="#" class="btn btn-secondary">Contact Us</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="imgshahed/hero.jpeg" alt="Digital Agency" class="main-img">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+    </section>
+    <div class="cards-container">
+        <div class="info-card orange-theme" onclick="toggleCard(this)">
+            <div class="icon-box">
+                <i class="fas fa-search"></i>
+            </div>
+            <h3>Analytics & Research</h3>
+            <p>We provide deep insights and data analysis to help your business grow effectively.</p>
+        </div>
+
+        <div class="info-card green-theme" onclick="toggleCard(this)">
+            <div class="icon-box">
+                <i class="fas fa-laptop-code"></i>
+            </div>
+            <h3>Design & Development</h3>
+            <p>Creating modern, responsive websites and applications tailored to your needs.</p>
+        </div>
+
+        <div class="info-card blue-theme" onclick="toggleCard(this)">
+            <div class="icon-box">
+                <i class="fas fa-bullhorn"></i>
+            </div>
+            <h3>Digital Marketing</h3>
+            <p>Reach your target audience with smart marketing strategies and social media.</p>
+        </div>
+    </div>
+<section class="about-section" id="about">
+    <div class="about-image">
+        <img src="imgshahed/222.png" alt="Business Team Working">
+    </div>
+
+    <div class="about-text">
+        <h5>About Us</h5>
+        <h2>We Know The Way Of Success</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        
+        <ul class="about-list">
+            <li>Competitive Prices</li>
+            <li>Built With Amazing Features</li>
+            <li>Quality Work</li>
+            <li>Easy To Edit & User Friendly Design</li>
+        </ul>
+    </div>
+</section>
+<section class="stats-container" id="portfolio">
+    <div class="stat-card red-glow"> 
+        <div class="content">
+            <h2 class="counter" data-target="700">700</h2>
+            <p>PROJECTS</p>
+        </div>
+    </div>
+
+    <div class="stat-card green-glow move-down" > 
+        <div class="content">
+            <h2 class="counter" data-target="1100">1100</h2>
+            <p>CLIENTS</p>
+        </div>
+    </div>
+
+    <div class="stat-card orang-glow" > 
+        <div class="content">
+            <h2 class="counter" data-target="500">500</h2>
+            <p>COFFEE</p>
+        </div>
+    </div>
+
+    <div class="stat-card blue-glow move-down">
+         <div class="content">
+            <h2 class="counter" data-target="800">800</h2>
+            <p>AWARDS</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact-bar">
+    <div class="contact-text">
+        <h3>We Have 10+ Years of Experience. We always stay with our clients.</h3>
+        <p>Expert digital solutions tailored to your business needs.</p>
+    </div>
+    <a href="#" class="contact-btn">Contact Us</a>
+</section>
+
+<section class="services-section">
+    <div class="section-header">
+        <h2>Our Amazing Services</h2>
+        <p>Discover Services We Are Provided</p>
+    </div>
+    <div class="services-container">
+        <div class="service-wrapper slide-left">
+            <div class="step-number">1</div>
+            <div class="service-card">
+                <img src="imgshahed/20.jpeg" alt="SEO" class="service-icon">
+                <h3>Search Engine Optimization</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et.</p>
+            </div>
+        </div>
+
+        <div class="service-wrapper slide-up">
+            <div class="step-number">2</div>
+            <div class="service-card">
+                <img src="imgshahed/21.jpeg" alt="Data Analysis" class="service-icon">
+                <h3>Speed Optimization & Data Analysis</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et.</p>
+            </div>
+        </div>
+
+        <div class="service-wrapper slide-right">
+            <div class="step-number">3</div>
+            <div class="service-card">
+                <img src="imgshahed/22.jpeg" alt="Marketing" class="service-icon">
+                <h3>Online Marketing Management</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="portfolio-section" id="services">
+        <div class="header">
+            <h2>Our Recent Works</h2>
+            <p>We've Done Lot's Of Work, Let's Check Some From Here</p>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Works</button>
+            <button class="filter-btn" data-filter="design">Design</button>
+            <button class="filter-btn" data-filter="development">Development</button>
+            <button class="filter-btn" data-filter="branding">Branding</button>
+        </div>
+
+        <div class="portfolio-container">
+            <div class="work-card design">
+                <div class="image-wrapper">
+                    <img src="imgshahed/5.jpeg" alt="Design">
+                    <div class="overlay">
+                        <div class="icons">
+                            <div class="icon"><i class="fas fa-search-plus"></i></div>
+                            <div class="icon"><i class="fas fa-link"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="work-info">
+                    <h3>Project Title</h3>
+                    <p>Design</p>
+                </div>
+            </div>
+
+            <div class="work-card development">
+                <div class="image-wrapper">
+                    <img src="imgshahed/4.jpeg" alt="Dev">
+                    <div class="overlay">
+                        <div class="icons">
+                            <div class="icon"><i class="fas fa-search-plus"></i></div>
+                            <div class="icon"><i class="fas fa-link"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="work-info">
+                    <h3>Project Title</h3>
+                    <p>Development</p>
+                </div>
+            </div>
+
+            <div class="work-card branding">
+                <div class="image-wrapper">
+                    <img src="imgshahed/222.png" alt="Branding">
+                    <div class="overlay">
+                        <div class="icons">
+                            <div class="icon"><i class="fas fa-search-plus"></i></div>
+                            <div class="icon"><i class="fas fa-link"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="work-info">
+                    <h3>Project Title</h3>
+                    <p>Branding</p>
+                </div>
+            </div>
+            <div class="work-card design">
+                <div class="image-wrapper">
+                    <img src="imgshahed/7.jpeg" alt="Design">
+                    <div class="overlay">
+                        <div class="icons">
+                            <div class="icon"><i class="fas fa-search-plus"></i></div>
+                            <div class="icon"><i class="fas fa-link"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="work-info">
+                    <h3>Project Title</h3>
+                    <p>Design</p>
+                </div>
+            </div>
+            <div class="work-card design">
+                <div class="image-wrapper">
+                    <img src="imgshahed/9.jpeg" alt="Design">
+                    <div class="overlay">
+                        <div class="icons">
+                            <div class="icon"><i class="fas fa-search-plus"></i></div>
+                            <div class="icon"><i class="fas fa-link"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="work-info">
+                    <h3>Project Title</h3>
+                    <p>Design</p>
+                </div>
+            </div>
+            <div class="work-card design">
+                <div class="image-wrapper">
+                    <img src="imgshahed/8.jpeg" alt="Design">
+                    <div class="overlay">
+                        <div class="icons">
+                            <div class="icon"><i class="fas fa-search-plus"></i></div>
+                            <div class="icon"><i class="fas fa-link"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="work-info">
+                    <h3>Project Title</h3>
+                    <p>Design</p>
+                </div>
+            </div>
+            
+            </div>
+
+        <div class="view-all-container">
+            <button class="view-all-btn">View All</button>
+        </div>
+    </section>
+    <section class="team-full-section" id="team">
+    
+    <div class="team-header-container">
+        <div class="decorative-ring ring-left"></div>
+        <div class="decorative-ring ring-right"></div>
+        
+        <div class="container">
+            <div class="section-title-wrapper">
+                <h2 class="main-title">Our Team</h2>
+                <p class="sub-title">Meet Our Awesome Team Member</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="member-cards-row">
+            
+            <div class="member-card">
+                <div class="member-img-container">
+                    <img src="imgshahed/razan.jpeg" alt="Razan Smith">
+                    <div class="social-list-overlay">
+                        <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon google"><i class="fab fa-google-plus-g"></i></a>
+                        <a href="#" class="social-icon behance"><i class="fab fa-behance"></i></a>
+                        <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="member-details">
+                    <h3>Razan Smith</h3>
+                    <span>Web Designer</span>
+                </div>
+            </div>
+
+            <div class="member-card">
+                <div class="member-img-container">
+                    <img src="imgshahed/WhatsApp Image 2026-04-06 at 6.54.41 PM (2).jpeg" alt="Jack Hakman">
+                    <div class="social-list-overlay">
+                        <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon google"><i class="fab fa-google-plus-g"></i></a>
+                        <a href="#" class="social-icon behance"><i class="fab fa-behance"></i></a>
+                        <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="member-details">
+                    <h3>Jack Hakman</h3>
+                    <span>Web Developer</span>
+                </div>
+            </div>
+
+            <div class="member-card">
+                <div class="member-img-container">
+                    <img src="imgshahed/تنزيل (2).jfif" alt="Salem Doe">
+                    <div class="social-list-overlay">
+                        <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon google"><i class="fab fa-google-plus-g"></i></a>
+                        <a href="#" class="social-icon behance"><i class="fab fa-behance"></i></a>
+                        <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="member-details">
+                    <h3>Salem Doe</h3>
+                    <span>Marketer</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="p-plan-section" >
+    <div class="container">
+        <div class="p-plan-header">
+            <h2 class="p-main-title">Our Pricing</h2>
+            <p class="p-sub-light">Choose Your Best Pricing Plan</p>
+        </div>
+
+        <div class="p-flex-container">
+            
+            <div class="p-plan-card p-color-orange">
+                <h3 class="p-plan-title">Basic Plan</h3>
+                <div class="p-plan-price">
+                    <span class="p-currency">$</span>
+                    <span class="p-number">36</span>
+                    <span class="p-time">/Mo</span>
+                </div>
+                <ul class="p-plan-features">
+                    <li>Unlimited Styles</li>
+                    <li>Secure Online Transfer</li>
+                    <li>Cloud Storage</li>
+                    <li>24/7 Customer Service</li>
+                    <li>Automatic Backup</li></ul>
+                <button class="p-plan-btn">Buy Now</button>
+            </div>
+
+            <div class="p-plan-card p-color-green">
+                <h3 class="p-plan-title">Personal Plan</h3>
+                <div class="p-plan-price">
+                    <span class="p-currency">$</span>
+                    <span class="p-number">50</span>
+                    <span class="p-time">/Mo</span>
+                </div>
+                <ul class="p-plan-features">
+                    <li>Unlimited Styles</li>
+                    <li>Secure Online Transfer</li>
+                    <li>Cloud Storage</li>
+                    <li>24/7 Customer Service</li>
+                    <li>Automatic Backup</li>
+                </ul>
+                <button class="p-plan-btn">Buy Now</button>
+            </div>
+
+            <div class="p-plan-card p-color-red">
+                <h3 class="p-plan-title">Premium Plan</h3>
+                <div class="p-plan-price">
+                    <span class="p-currency">$</span>
+                    <span class="p-number">70</span>
+                    <span class="p-time">/Mo</span>
+                </div>
+                <ul class="p-plan-features">
+                    <li>Unlimited Styles</li>
+                    <li>Secure Online Transfer</li>
+                    <li>Cloud Storage</li>
+                    <li>24/7 Customer Service</li>
+                    <li>Automatic Backup</li>
+                </ul>
+                <button class="p-plan-btn">Buy Now</button>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="feedback-section">
+    <div class="decorative-shapes">
+        <div class="shape-circle-o"></div> 
+        <div class="shape-leaf-g"></div>
+        <div class="shape-ring-lg"></div>
+    </div>
+
+    <div class="container">
+        <div class="feedback-header">
+            <h2>Clients Feedback</h2>
+            <p class="sub-text">What Clients Talk About Us</p>
+        </div>
+
+        <div class="opinion-slider-window">
+            <div class="opinion-slider-track" id="opinionTrack">
+                
+                <div class="opinion-view">
+                    <div class="card-item">
+                        <div class="badge green">"</div>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit...</p>
+                        <img src="imgshahed/razan.jpeg" class="avatar">
+                        <h5>Razan Jordan</h5>
+                        <span>Web Designer</span>
+                    </div>
+                    <div class="card-item">
+                        <div class="badge red">"</div>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit...</p>
+                        <img src="imgshahed/jack.jpeg" class="avatar">
+                        <h5>Jesika Jordan</h5>
+                        <span>Web Designer</span>
+                    </div>
+                    <div class="card-item">
+                        <div class="badge orange">"</div>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit...</p>
+                        <img src="imgshahed/تنزيل (3).jfif" class="avatar">
+                        <h5>Lana Jordan</h5>
+                        <span>Web Designer</span>
+                    </div>
+                </div>
+
+                <div class="opinion-view">
+                    <div class="card-item">
+                        <div class="badge green">"</div>
+                        <p>Different text for the second group of clients...</p>
+                        <img src="imgshahed/تنزيل (2).jfif" class="avatar">
+                        <h5>Alex Smith</h5>
+                        <span>Developer</span>
+                    </div>
+                    <div class="card-item">
+                        <div class="badge red">"</div>
+                        <p>Different text for the second group of clients...</p>
+                        <img src="imgshahed/تنزيل (4).jfif" class="avatar">
+                        <h5>Alex Smith</h5>
+                        <span>Developer</span>
+                    </div>
+                    <div class="card-item">
+                        <div class="badge orange">"</div>
+                        <p>Different text for the second group of clients...</p>
+                        <img src="imgshahed/jack.jpeg" class="avatar">
+                        <h5>Alex Smith</h5>
+                        <span>Developer</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="dots-navigation">
+            <div class="nav-point active" onclick="moveToView(0)"></div>
+            <div class="nav-point" onclick="moveToView(1)"></div>
+        </div>
+    </div>
+</section>
+<section class="news-section">
+    <h2 class="news-main-title">Latest News</h2>
+    <p class="news-description">Our Latest Articles And News For Our Clients</p>
+
+    <div class="news-grid">
+        <article class="blog-card">
+            <div class="image-container">
+                <img src="imgshahed/3.jpeg" alt="News Image">
+                <div class="date-badge">18 <br> SEP</div>
+            </div>
+            <div class="card-content">
+                <h3 class="post-title">Post Title Goes Here</h3>
+                <p class="post-excerpt">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <div class="card-footer">
+                    <span class="author-name">by: Salem Doe</span>
+                    <a href="#" class="read-more-btn">Read More</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="blog-card" id="blog">
+            <div class="image-container">
+                <img src="imgshahed/555.jpeg" alt="News Image">
+                <div class="date-badge">18 <br> SEP</div>
+            </div>
+            <div class="card-content">
+                <h3 class="post-title special-color">Post Title Goes Here</h3>
+                <p class="post-excerpt">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <div class="card-footer">
+                    <span class="author-name">by: Razan Smith</span>
+                    <a href="#" class="read-more-btn">Read More</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="blog-card">
+            <div class="image-container">
+                <img src="imgshahed/1.jpeg" alt="News Image">
+                <div class="date-badge">18 <br> SEP</div>
+            </div>
+            <div class="card-content">
+                <h3 class="post-title">Post Title Goes Here</h3>
+                <p class="post-excerpt">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <div class="card-footer">
+                    <span class="author-name">by: Salem Doe</span>
+                    <a href="#" class="read-more-btn">Read More</a>
+                </div>
+            </div>
+        </article>
+    </div>
+    <div class="view-all-container">
+        <a href="#" class="btn-view-all">View All</a>
+    </div>
+</section>
+</section>
+<section class="reach-us-section" id="Contact">
+    <h2 class="reach-title">Contact Us</h2>
+    <p class="reach-subtitle">Get In Touch</p>
+    <div class="reach-container">
+        <div class="info-side-panel">
+            <div class="contact-detail-item">
+                <div class="icon-box-skew orange-bg">
+                    <i class="location-icon">📍</i>
+                </div>
+                <div class="text-data">
+                    <strong>New York, USA</strong>
+                    <span>10 Street Name</span>
+                </div>
+            </div>
+            <div class="contact-detail-item">
+                <div class="icon-box-skew green-bg">
+                    <i class="email-icon">✉️</i>
+                </div>
+                <div class="text-data">
+                    <strong>Lilia@infos.com</strong>
+                    <span>Support@example.com</span>
+                </div>
+            </div>
+            <div class="contact-detail-item">
+                <div class="icon-box-skew red-bg">
+                    <i class="phone-icon">📞</i>
+                </div>
+                <div class="text-data">
+                    <strong>+1 212 500-6755</strong>
+                    <span>+1 212 117-2210</span>
+                </div>
+            </div>
+        </div>
+        <div class="form-side-panel">
+            <form id="contactForm">
+                <input type="text" placeholder="Name" class="form-input">
+                <input type="text" placeholder="Subject" class="form-input">
+                <input type="email" placeholder="Email" class="form-input">
+                <textarea placeholder="Your Message" class="form-textarea"></textarea>
+                <button type="submit" class="send-message-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+<section class="newsletter-section">
+        <div class="newsletter-container">
+            <div class="newsletter-content">
+                <div class="text">
+                    <h2>Subscribe to our newsletter</h2>
+                    <p>Get started with Lilia, Start working together Easily</p>
+                </div>
+                <div class="input-group">
+                    <input type="email" placeholder="Enter your email">
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h2 class="logo">Lilia<span>.</span></h2>
+                <p>NewYork, USA</p>
+                <p>Support@example.com</p>
+                <p>+1 212 500-6755</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-dribbble"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Our Team</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Menu<span>.</span></h3>
+                <ul>
+                    <li><a href="#">Work</a></li>
+                    <li><a href="#">News</a></li>
+                    <li><a href="#">Testimonials</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Support Center</a></li>
+                    <li><a href="#">Partners</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Status</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="scroll-top">
+            <i class="fas fa-arrow-up"></i>
+        </div>
+    </footer>
+    <div id="scrollToTop" class="scroll-top">
+    <i class="fas fa-arrow-up"></i>
+</div>
+<footer class="footer-bottom">
+    <p>&copy; 2023 <span>Lilia.</span> All rights reserved</p>
+</footer>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.querySelector('.nav-links'); // استخدمنا querySelector للتأكد
+
+if (menuToggle) {
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        console.log("المنيو انفتحت/تسكرت بنجاح!"); 
+    });
+}
+</script>
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,2010 @@
+:root {
+    --primary-color: #ff8c61;
+    --secondary-color: #f06a6a;
+    --text-dark: #333;
+    --text-light: #6c757d;
+    --transition: all 0.3s ease-in-out;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* --- 1. الإعدادات للشاشة الكبيرة (الكمبيوتر) --- */
+
+/* أيقونة المنيو: لازم تكون مخفية دائماً في الشاشة الكبيرة */
+.menu-toggle {
+    display: none; 
+}
+
+/* الروابط: لازم تكون ظاهرة جنب بعض */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+
+/* --- 2. الإعدادات للشاشة الصغيرة (الموبايل) --- */
+
+@media (max-width: 768px) {
+    /* إظهار الأيقونة الآن لأننا على موبايل */
+    .menu-toggle {
+        display: block; 
+        cursor: pointer;
+        font-size: 24px;
+    }
+
+    /* إخفاء القائمة الأساسية وتحويلها لمنيو منسدلة */
+    .nav-links {
+        display: none; /* بتختفي وبتبطل Flex */
+        position: absolute;
+        top: 70px; /* حسب ارتفاع الهيدر عندك */
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        flex-direction: column; /* الروابط تحت بعض */
+        text-align: center;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        z-index: 1000;
+        padding: 20px 0;
+    }
+
+    /* هاد الكلاس بضيفه الجافاسكريبت لما تضغط الزر */
+    .nav-links.active {
+        display: flex !important;
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header {
+    padding: 25px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+header.sticky {
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    padding: 15px 0;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-light);
+}
+
+.logo span { color: var(--primary-color); }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 15px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-links a.active, .nav-links a:hover {
+    color: var(--primary-color);
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 150px;
+    padding-bottom: 50px;
+    min-height: 100vh;
+    position: relative; /* ضروري جداً */
+    overflow: hidden;   /* عشان الشكل الكبير ما يخرب عرض الصفحة */
+}
+/* الشكل الكبير الفاتح */
+.shape-blob {
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 140, 97, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+/* الطبقة الأغمق شوية اللي بتعطي تدرج احترافي */
+.shape-blob::after {
+    content: '';
+    position: absolute;
+    top: 100px;
+    left: 100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 94, 98, 0.1) 0%, rgba(255, 255, 255, 0) 60%);
+    border-radius: 50%;
+    filter: blur(40px);
+}
+/* تنسيق الحلقات العام */
+.shape-ring {
+    position: absolute;
+    border: 3px solid #f9da9e;
+    border-radius: 50%;
+    z-index: -1;
+    /* استدعاء حركة الدوران */
+    animation: rotateRing 10s linear infinite; 
+}
+
+/* الحلقة اللي على اليمين (اللي عملناها قبل) */
+.shape-ring:not(.ring-left) {
+    top: 30%;
+    left: 45%;
+    width: 30px;
+    height: 30px;
+}
+
+/* الحلقة الجديدة اللي على الشمال تحت */
+.ring-left {
+    bottom: 15%;
+    left: 5%;
+    width: 40px;
+    height: 40px;
+    border-color: #ff8c61; /* لون أغمق شوي أو برتقالي */
+}
+
+/* كود حركة الدوران */
+@keyframes rotateRing {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+.hero-content { flex: 1; }
+
+.welcome-tag {
+    color: var(--text-light);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+
+
+.hero-content h1 {
+    font-size: 60px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text-dark);
+    margin-bottom: 40px;
+}
+
+
+
+.hero-btns { display: flex; gap: 20px; }
+
+.btn {
+    padding: 15px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    box-shadow: 0 10px 20px rgba(255, 140, 97, 0.3);
+}
+
+.btn-secondary {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    box-shadow: 0 10px 20px rgba(255, 140, 97, 0.3);
+    border: 2px solid var(--primary-color);
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(255, 140, 97, 0.4);
+    
+}
+
+.hero-image {
+    flex: 1;
+    position: relative;
+    text-align: right;
+}
+
+.main-img {
+    max-width: 100%;
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Animation */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .hero { flex-direction: column; text-align: center; }
+    .hero-content h1 { font-size: 40px; }
+    .nav-links { display: none; }
+}
+.cards-container {
+            display: flex;
+            gap: 30px;
+            padding: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Card Base Styling */
+.info-card {
+            background-color: var(--white);
+            width: 280px;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            position: relative; /* Essential for the ring behind */
+            overflow: hidden; /* To keep the ring contained if needed */
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            z-index: 1;
+        }
+
+        /* The Orange Ring/Circle behind the card */
+.info-card::before {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border: 12px solid rgba(255, 127, 80, 0.1); /* Light Orange Ring */
+            border-radius: 50%;
+            top: -30px;
+            right: -30px;
+            z-index: -1;
+            transition: all 0.5s ease;
+        }
+
+        /* Icon Box Styling */
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            font-size: 28px;
+            background-color: rgba(0,0,0,0.02);
+            transition: all 0.4s ease;
+        }
+
+        /* Themes Colors */
+        .orange-theme { --theme-color: var(--orange-main); }
+        .green-theme  { --theme-color: var(--green-main); }
+        .blue-theme   { --theme-color: var(--blue-main); }
+
+        .info-card .icon-box {
+            border: 2px solid var(--theme-color);
+            color: var(--theme-color);
+        }
+
+        /* Text Styling */
+        .info-card h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .info-card p {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            line-height: 1.6;
+            transition: 0.3s;
+        }
+
+        /* --- ACTIVE STATE (When Clicked) --- */
+        .info-card.active {
+            background-color: var(--theme-color);
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .info-card.active h3, 
+        .info-card.active p {
+            color: var(--white);
+        }
+
+        .info-card.active .icon-box {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: var(--white);
+            color: var(--white);
+        }
+
+        .info-card.active::before {
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: scale(1.3);
+        }
+        
+:root {
+    --orange-color: #ff8c61;
+    --green-color: #2ecc71;
+    --blue-color: #3498db; /* اللون الأزرق الجديد المتناسق */
+    --text-dark: #333;
+}
+
+.cards-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    padding: 80px 20px;
+    flex-wrap: wrap;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* التنسيق الأساسي للكارد */
+.info-card {
+    background-color: #ffffff;
+    width: 300px;
+    padding: 50px 30px;
+    border-radius: 25px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* ظل ناعم للكارد نفسه */
+    border: 1px solid #eee;
+    z-index: 1;
+}
+
+/* --- تنسيق الحلقة الكبيرة الديكورية --- */
+.card-ring {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 20px solid rgba(0,0,0,0.03); /* لون باهت في البداية */border-radius: 50%;
+    top: -50px;
+    right: -50px;
+    z-index: -1;
+    transition: all 0.6s ease;
+}
+
+/* تعريف ثيمات الألوان (برتقالي، أخضر، أزرق) */
+.orange-theme { --theme-color: var(--orange-color); }
+.green-theme  { --theme-color: var(--green-color); }
+.blue-theme   { --theme-color: var(--blue-color); }
+
+/* --- تنسيق البوكس الصغير الملون مع الشادو --- */
+.icon-box {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    font-size: 30px;
+    
+    /* هنا السر: خلفية ملونة فاتحة للأيقونة */
+    background-color: rgba(var(--main-color-rgb, 52, 152, 219), 0.1);
+    color: var(--theme-color); /* الأيقونة تأخذ لون الثيم */
+    
+    /* إضافة الشادو المطلوب للبوكس الصغير */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+    
+    transition: all 0.4s ease;
+}
+
+/* ضبط لون الخلفية للأيقونات بناءً على الثيم */
+.orange-theme .icon-box { background-color: rgba(255, 140, 97, 0.1); }
+.green-theme .icon-box  { background-color: rgba(46, 204, 113, 0.1); }
+.blue-theme .icon-box   { background-color: rgba(52, 152, 219, 0.1); }
+
+.info-card h3 {
+    margin-bottom: 15px;
+    color: var(--text-dark);
+    font-size: 1.35rem;
+    transition: 0.3s;
+}
+
+.info-card p {
+    color: #666;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+
+/* --- تأثير مرور الماوس (Hover) وتأثير الضغط (Active) --- */
+.info-card:hover, .info-card.active {
+    background-color: var(--theme-color); /* الكارد يتلون بالكامل */
+    transform: translateY(-15px); /* ارتفاع لأعلى */
+}
+
+/* تغيير الألوان للأبيض عند الماوس أو الضغط */
+.info-card:hover h3, .info-card.active h3,
+.info-card:hover p, .info-card.active p {
+    color: #ffffff;
+}
+
+/* تنسيق الأيقونة الملونة عند تلوين الكارد */
+.info-card:hover .icon-box, .info-card.active .icon-box {
+    background-color: #ffffff; /* البوكس يصبح أبيض */
+    color: var(--theme-color); /* الأيقونة تأخذ لون الثيم */
+    box-shadow: none; /* إزالة الشادو عند التلوين الكامل */
+}
+
+/* تكبير وتفتيح الحلقة الكبيرة عند الماوس */
+.info-card:hover .card-ring, .info-card.active .card-ring {
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: scale(1.5);
+}
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif; /* خط عصري ونظيف */
+        }
+
+        body {
+            background-color: #fdfdfd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden; /* يمنع السكرول الأفقي أثناء الأنيكيشن */
+            
+        }
+
+        /* حاوية القسم */
+        .about-section {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            align-items: center; /* توسيط عمودي */
+            justify-content: space-between; /* مسافة بين الصورة والنص */
+            gap: 60px; /* مسافة أكبر قليلاً */
+            background-color: var(--bg-color);
+            padding: 100px 0;;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            position: relative;
+        }
+
+        /* --- جزء الصورة (يأتي من اليسار) --- */
+        .about-image {
+            flex: 1.1; /* مساحة أكبر قليلاً للصورة */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* **بداية تأثير الدخول من اليسار** */
+            opacity: 0;
+            transform: translateX(-100px); /* يبدأ خارج الشاشة يساراً */
+            animation: slideInLeft 1s ease-out forwards; /* تنفيذ الأنيكيشن */
+            animation-delay: 0.2s; /* تأخير بسيط */
+        }
+
+        .about-image img {
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* --- جزء النص (يأتي من اليمين) --- */
+        .about-text {
+            flex: 1; /* ياخد مساحة متساوية */
+            text-align: left; /* توسيط النص لليسار */
+            /* **بداية تأثير الدخول من اليمين** */
+            opacity: 0;
+            transform: translateX(100px); /* يبدأ خارج الشاشة يميناً */
+            animation: slideInRight 1s ease-out forwards; /* تنفيذ الأنيكيشن */
+            animation-delay: 0.4s; /* تأخير أكبر قليلاً من الصورة */
+        }
+        .about-text h5 {
+            color: #000;
+            font-size: 2.3rem;
+            margin-bottom: 15px;
+            font-weight: 6000;
+        }
+
+        .about-text h2 {
+            color: #8a949b;
+            font-size: 23px;
+            white-space: nowrap;
+            line-height: 1.25;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .about-text p {
+            color: var(--p-color);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        /* قائمة المميزات (الصح) */
+        .about-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .about-list li {
+            color: var(--p-color);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* أيقونة الصح */
+        .about-list li::before {
+            content: "✓"; /* شكل صح بسيط */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 22px;
+            height: 22px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%; /* دائرية */
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+
+        /* --- تعريف الأنيكيشنز (Keyframes) --- */
+        
+        /* تأثير الدخول من اليسار */
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0); /* يستقر في مكانه الطبيعي */
+            }
+        }
+
+        /* تأثير الدخول من اليمين */
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0); /* يستقر في مكانه الطبيعي */
+            }
+        }
+
+        /* --- التجاوب مع الموبايل (Responsive) --- */
+        @media (max-width: 992px) {
+            .about-section {
+                flex-direction: column; /* يترتبوا تحت بعض على الموبايل */
+                text-align: center; /* توسيط النص */
+                gap: 40px;
+                padding: 40px;
+            }
+
+            .about-text {
+                text-align: center; /* توسيط النص داخلياً */
+            }
+
+            .about-text h2 {
+                font-size: 18px;
+            }
+
+            .about-list {
+                align-items: center; /* توسيط القائمة */
+            }
+            
+            /* نلغي الحركة على الموبايل عشان ما يعلق */
+            .about-image, .about-text {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* الموبايل: نخليهم تحت بعض بانتظام بدون zigzag */
+        @media (max-width: 768px) {
+            .stats-section { gap: 60px; padding: 50px 20px; }
+            .up, .down { margin-top: 0; }
+            .contact-bar { flex-direction: column; text-align: center; }
+        }
+        
+
+
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            min-height: 100vh; 
+            
+            color: var(--text-main);
+        }
+        .stats-container{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 150px;
+            padding: 100px 20px;
+            flex-wrap: wrap;
+            
+        }
+        
+        .stat-card{
+            width: 150px;
+            height: 150px;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: rotate(45deg);
+            transition: all 0.4s ease;
+            border-radius: 25px;
+            position: relative;
+
+            
+        }
+.stat-card .content {
+    transform: rotate(-45deg); /* إرجاع النص للوضع الأفقي */
+    text-align: center;
+}
+
+.stat-card h2 {
+    font-size: 24px;
+    color: #333;
+}
+
+.stat-card p {
+    font-size: 14px;
+    color: #777;
+}
+
+/* تأثيرات الألوان (Glow) */
+.red-glow { border: 1px solid rgba(255, 0, 0, 0.851); }
+.red-glow:hover { box-shadow: 0 0 25px rgba(255, 3, 3, 0.857); transform: rotate(45deg) scale(1.1); }
+.green-glow { border: 1px solid rgba(105, 252, 105, 0.821); }
+.green-glow:hover { box-shadow: 0 0 25px rgba(87, 226, 87, 0.869); transform: rotate(45deg) scale(1.1); }
+
+.orang-glow { border: 1px solid rgba(255, 166, 0, 0.923); }
+.orang-glow:hover { box-shadow: 0 0 25px rgba(243, 180, 63, 0.913); transform: rotate(45deg) scale(1.1); }
+
+.blue-glow { border: 1px solid rgba(29, 29, 222, 0.767); }
+.blue-glow:hover { box-shadow: 0 0 25px rgba(14, 14, 237, 0.847); transform: rotate(45deg) scale(1.1); }
+
+/* إزاحة الكروت لأسفل كما في الصورة */
+.move-down {
+    margin-top: 50px;
+}
+
+
+.contact-text h3 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.contact-text p {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.contact-btn {
+    background-color: #ff7f50; /* لون برتقالي */
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.contact-btn:hover {
+    background-color: #e66a3d;
+    box-shadow: 0 5px 15px rgba(255, 127, 80, 0.4);
+}
+/* شريط التواصل السفلي */
+.contact-bar {
+    background-color: #fff5f2; /* لون وردي/برتقالي باهت جداً */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 10%;
+    margin: 50px auto;
+    width: 80%; /* لجعله يتوسط الصفحة مثل الصورة */
+    border-radius: 10px;
+}
+
+/* تعديل الزر */
+.contact-btn {
+    background: linear-gradient(45deg, #ff9a76, #ff7e5f); /* تدرج برتقالي ناعم */
+    color: white;
+    padding: 15px 40px;
+    text-decoration: none;
+    border-radius: 50px; /* جعل الزر دائري الأطراف تماماً */
+    font-weight: 600;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(255, 126, 95, 0.3);
+}
+
+.contact-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 126, 95, 0.4);
+}
+/* تنسيق القسم الرئيسي */
+.services-section {
+    padding: 80px 20px;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+}
+
+/* تنسيق العنوان العلوي (Header) */
+.section-header {
+    margin-bottom: 60px; /* مسافة بين العنوان والدوائر */
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.section-header p {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+}
+
+/* حاوية الخدمات والدوائر */
+.services-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    justify-content: space-around;
+    align-items: flex-start;
+}
+
+/* الخط الواصل الخلفي */
+.services-container::before {
+    content: "";
+    position: absolute;
+    top: 25px; /* يمر في منتصف الدوائر */
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background-color: var(--gray-light);
+    z-index: 0;
+}
+
+/* غلاف الخدمة */
+.service-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 1;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.3s ease-out;
+}
+/* القادم من اليسار */
+.slide-left {
+    transform: translateX(-100px); /* مزاح لليسار */
+}
+/* القادم من المنتصف (يصعد للأعلى) */
+.slide-up {
+    transform: translateY(50px); /* مزاح للأسفل قليلاً */
+}
+/* الكلاس الذي سيتم إضافته بواسطة الجافاسكريبت عند الوصول للقسم */
+.service-wrapper.show {
+    opacity: 1;
+    transform: translateX(0) translateY(0); /* العودة للموقع الأصلي */
+}
+
+/* الدائرة المرقمة */
+.step-number {
+    width: 50px;
+    height: 50px;
+    background-color: #fff;
+    border: 1px solid var(--gray-light);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--gray-light);
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    transition: all 0.3s ease;
+}
+
+/* الكارد السفلي */
+.service-card {
+    width: 85%;
+    padding: 40px 25px;
+    border-radius: 15px;
+    background-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.service-card img {
+    width: 80px;
+    margin-bottom: 25px;
+}
+
+.service-card h3 {
+    font-size: 1.25rem;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    font-size: 0.95rem;
+    color: var(--text-gray);
+    line-height: 1.7;
+}
+/* --- تأثير مرور الماوس (Hover) --- */
+
+.service-wrapper:hover .step-number {
+    background-color: var(--primary-orange);
+    border-color: var(--primary-orange);
+    color: #fff;
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(255, 107, 0, 0.2);
+}
+
+.service-wrapper:hover .service-card {
+    background-color: var(--active-bg);
+}
+
+/* التجاوب مع الموبايل */
+@media (max-width: 768px) {
+    .services-container { flex-direction: column; gap: 40px; }
+    .services-container::before { display: none; }
+}
+       :root {
+            --primary-color: #ff6b00; /* اللون البرتقالي الأساسي */
+            --text-color: #333;
+            --p-color: #666;
+            --bg-color: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif; /* خط عصري ونظيف */
+        }
+
+        body {
+            background-color: #fdfdfd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden; /* يمنع السكرول الأفقي أثناء الأنيكيشن */
+            padding: 20px;
+        }  
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header h2 { font-size: 2.2rem; color: #333; }
+.header p { color: #888; margin-top: 10px; }
+
+/* أزرار الفلترة */
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: #f0f0f0;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #666;
+    transition: 0.4s;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background-color: #ff7f50;
+    color: white;
+}
+
+/* حاوية الكروت */
+.portfolio-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.work-card {
+    background: white;
+    width: 320px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: 0.4s ease, opacity 0.4s ease; /* للتلاشي عند الفلترة */
+}
+
+/* كلاس للإخفاء عند الفلترة */
+.work-card.hide {
+    display: none;
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.image-wrapper {
+    position: relative;
+    height: 280px;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* الطبقة الشفافة (Overlay) */
+.overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: 0.4s ease;
+}
+
+.work-card:hover .overlay {
+    opacity: 1;
+}
+
+.icons {
+    display: flex;
+    gap: 15px;
+}
+
+.icon {
+    background: #ff7f50;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    transform: translateY(20px);
+    transition: 0.4s ease;
+}
+
+.work-card:hover .icon {
+    transform: translateY(0);
+}
+
+.work-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.work-info h3 { color: #333; font-size: 1.1rem; margin-bottom: 5px; }
+.work-info p { color: #888; font-size: 0.9rem; }
+
+/* زر View All في الأسفل */
+.view-all-container {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.view-all-btn {
+    background: #ff7f50;
+    color: white;
+    border: none;
+    padding: 15px 45px;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+:root {
+    --primary-orange: #ff6b00;
+    --active-bg: #fff5ee;
+    --gray-light: #e0e0e0;
+    --text-dark: #333;
+    --text-gray: #777;
+}
+
+
+/* --- تنسيق قسم الفريق الكامل --- */
+.team-full-section {
+    position: relative;
+    padding-bottom: 100px;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+/* --- تنسيق الهيدر والحلقات --- */
+.team-header-container {
+    position: relative;
+    padding: 80px 0 40px;
+    text-align: center;
+}
+
+.main-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.sub-title {
+    font-size: 1.1rem;
+    color: #777;
+}
+
+/* الحلقات الخلفية */
+.decorative-ring {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.ring-left {
+    width: 150px; height: 150px;
+    left: -50px; top: 50%;
+    transform: translateY(-50%);
+    border: 2px solid #ffefe5;
+}
+
+.ring-left::after {
+    content: '0';
+    position: absolute;
+    left: 60px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 60px;
+    color: #ffefe5;
+    font-weight: bold;
+}
+
+.ring-right {
+    width: 200px; height: 200px;
+    right: -70px; top: 20px;
+    border: 15px solid #fff2eb;
+    border-left-color: transparent;
+    transform: rotate(-45deg);
+}
+
+/* --- تنسيق كروت الأعضاء --- */
+.member-cards-row {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 5; /* ليكون فوق الحلقات */
+}
+
+.member-card {
+    flex: 0 0 350px;
+    max-width: 350px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.member-img-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.member-img-container img {
+    width: 100%;
+    transition: transform 0.5s ease;
+}
+
+/* قائمة السوشيال ميديا الجانبية */
+.social-list-overlay {
+    position: absolute;
+    top: 20px;
+    right: -60px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all 0.4s ease;
+    opacity: 0;
+}
+
+.social-icon {
+    width: 38px; height: 38px;
+    color: #fff; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    text-decoration: none; font-size: 14px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform: translateY(15px);
+}
+
+/* ألوان البراند */
+.social-icon.facebook { background-color: #3b5998; }
+.social-icon.twitter { background-color: #1da1f2; }
+.social-icon.google { background-color: #db4437; }
+.social-icon.behance { background-color: #053eff; }
+.social-icon.linkedin { background-color: #0077b5; }
+
+/* تأثير الـ Hover والتدريج */
+.member-card:hover .social-list-overlay { right: 20px; opacity: 1; }
+.member-card:hover img { transform: scale(1.08); }
+
+.member-card:hover .social-icon { opacity: 1; transform: translateY(0); }
+
+/* ترتيب الظهور التدريجي للأيقونات */
+.member-card:hover .social-icon:nth-child(1) { transition-delay: 0.05s; }
+.member-card:hover .social-icon:nth-child(2) { transition-delay: 0.10s; }
+.member-card:hover .social-icon:nth-child(3) { transition-delay: 0.15s; }
+.member-card:hover .social-icon:nth-child(4) { transition-delay: 0.20s; }
+.member-card:hover .social-icon:nth-child(5) { transition-delay: 0.25s; }
+
+.member-details { padding: 25px 15px; }
+.member-details h3 { font-size: 1.25rem; color: #333; margin-bottom: 8px; font-weight: 700; }
+.member-details span { color: #ff6b00; font-size: 0.9rem; font-weight: 500; }
+/* الحالة الافتراضية لكل الأيقونات */
+.social-icon {
+    opacity: 0;
+    /* تبدأ الأيقونات من جهة اليمين خارج الإطار */
+    transform: translateX(40px); 
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* عند تمرير الماوس على الكارد، تظهر الأيقونات */
+.member-card:hover .social-icon {
+    opacity: 1;
+    transform: translateX(0); /* تعود لمكانها الأصلي */
+}
+
+/* --- نظام التدريج (Delay System) --- */
+
+/* الأولى: الفيس بوك (تظهر أولاً) */
+.member-card:hover .social-icon:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+/* الثانية: تويتر (تنتظر قليلاً) */
+.member-card:hover .social-icon:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+/* الثالثة: جوجل بلس */
+.member-card:hover .social-icon:nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+/* الرابعة: بيهانس */
+.member-card:hover .social-icon:nth-child(4) {
+    transition-delay: 0.4s;
+}
+
+/* الخامسة: لينكد إن (تظهر أخيراً) */
+.member-card:hover .social-icon:nth-child(5) {
+    transition-delay: 0.5s;
+}
+
+/* عند إبعاد الماوس عن الكارد، تختفي الأيقونات بسرعة وبدون تأخير */
+.member-card .social-icon {
+    transition-delay: 0s;
+}
+/* تنسيق القسم */
+.p-plan-section {
+    padding: 80px 0;
+    background-color: #fff;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* تنسيق النصوص العلوية */
+.p-plan-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.p-main-title {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 8px;
+    font-weight: 800;
+}
+
+/* تفتيح الخط للعنوان الفرعي */
+.p-sub-light {
+    font-size: 1.1rem;
+    color: #b0b0b0; /* لون فاتح جداً وناعم */
+    font-weight: 400;
+}
+
+/* --- السر هنا: ترتيب الكروت جنب بعض --- */
+.p-flex-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center; /* توسيط الكروت */
+    align-items: stretch;
+    gap: 25px; /* مسافة بين الكروت */
+    flex-wrap: nowrap; 
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+/* تنسيق الكارد مع الظل (Shadow) */
+.p-plan-card {
+    flex: 1; /* يخلي كل كارد عرضه ثابت ومناسب */
+    min-width: 300px; /* أقل عرض للكارد قبل أن يبدأ بالتصغير */
+    max-width: 380px; /* أقصى عرض للكارد */
+    background: #fff;
+    padding: 50px 30px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #f2f2f2;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05); /* ظل ناعم */
+    /* تجهيز الحركة: شفافة ومزاحة للأسفل */
+    opacity: 0; 
+    transform: translateY(50px); 
+    /* نوع الحركة ومدة الحركة لرجوعها لمكانها */
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+    /* الكرت الثاني يتأخر قليلاً */
+.p-flex-container .p-plan-card:nth-child(2) {
+    transition-delay: 0.4s;
+}
+/* الكرت الثالث يتأخر أكثر */
+.p-flex-container .p-plan-card:nth-child(3) {
+    transition-delay: 0.4s;
+}
+
+
+/* الكلاس الذي سيضيفه الجافاسكريبت للمجموعة كلها */
+.p-flex-container.show .p-plan-card {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* للموبايل فقط نخليهم تحت بعض */
+@media (max-width: 768px) {
+    .p-flex-container {
+        flex-wrap: wrap; /* يسمح بالنزول لسطر جديد في الشاشات الصغيرة */
+    }
+    .p-plan-card {
+        flex: 0 1 100%; /* الكارد يأخذ العرض كامل في الموبايل */
+        max-width: 100%;
+    }
+}
+
+/* تكبير الظل والرفع عند الـ Hover */
+.p-plan-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12); /* ظل أقوى عند اللمس */
+}
+
+/* ألوان الأسعار والأزرار */
+.p-plan-price { margin-bottom: 30px; }
+.p-number { font-size: 3.5rem; font-weight: 700; }
+.p-currency { font-size: 1.5rem; vertical-align: top; margin-right: 5px; }
+
+/* ألوان مخصصة لكل خطة */
+.p-color-orange .p-number, .p-color-orange .p-currency { color: #ff8c42; }
+.p-color-orange .p-plan-btn { background: #ff8c42; }
+.p-color-orange:hover { background-color: #fff8f4; border-color: #ff8c42; }
+
+.p-color-green .p-number, .p-color-green .p-currency { color: #52db8a; }
+.p-color-green .p-plan-btn { background: #52db8a; }
+.p-color-green:hover { background-color: #f4fff8; border-color: #52db8a; }
+
+.p-color-red .p-number, .p-color-red .p-currency { color: #ff6b6b; }
+.p-color-red .p-plan-btn { background: #ff6b6b; }
+.p-color-red:hover { background-color: #fff4f4; border-color: #ff6b6b; }
+
+/* تنسيق عام للزر */
+.p-plan-btn {
+    padding: 14px 40px;
+    border: none;
+    border-radius: 30px;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.p-plan-features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+    color: #888;
+    line-height: 2.8;
+}
+.feedback-section { padding: 80px 0;
+     position: relative; 
+     background: #fff;
+      overflow: hidden; }
+      .feedback-section h2{
+        text-align: center;
+      }
+
+/* الأشكال الهندسية */
+.decorative-shapes div { position: absolute; z-index: 0; pointer-events: none; }
+.shape-circle-o { width: 18px; height: 18px; border: 2px solid #ffbc93; border-radius: 50%; left: 6%; top: 30%; }
+.shape-leaf-g { width: 30px; height: 40px; background: #d1f7e1; border-radius: 50% 0; left: 33%; top: 12%; transform: rotate(15deg); }
+.shape-ring-lg { width: 220px; height: 220px; border: 30px solid #fff5ee; border-radius: 50%; right: -60px; top: 5%; }
+
+.sub-text { color: #b0b0b0; font-size: 1.1rem; text-align: center; margin-bottom: 40px; }
+
+/* الكارد - تم ضبط العرض ليتوافق مع Swiper */
+.f-card {
+    background: #fff;
+    padding: 40px 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05); /* ظل ناعم مطابق للصورة */
+    border: 1px solid #f9f9f9;
+    margin: 15px 5px;
+    height: 100%;
+}
+
+.q-icon { width: 50px; 
+    height: 50px; border-radius: 50%; display: flex;
+     align-items: center; justify-content: center; 
+     margin: 0 auto 20px;
+      color: #fff; 
+      }
+    
+
+.opinion-section {
+    padding: 50px 0;
+    background: #fff;
+    text-align: center;
+}
+
+.opinion-slider-window {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden; /* هذا يخفي الصفحة التي لا تظهر حالياً */
+}
+
+.opinion-slider-track {
+    display: flex;
+    width: 200%; /* العرض 200% لأن لدينا صفحتين */
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); /* حركة ناعمة جداً */
+}
+
+/* الحاوية التي تحتوي الـ 3 كروت */
+.opinion-view {
+    width: 50%; /* كل صفحة تأخذ نصف الـ 200% */
+    display: flex;
+    justify-content: center; /* توسيط الكروت */
+    gap: 20px; /* المسافة بين الكروت */
+    padding: 20px;
+    box-sizing: border-box; /* لضمان عدم خروج الحواف عن الحسابات */
+}
+
+/* الكارد الفردي */
+.card-item {
+    background: #ffffff;
+    border: 1px solid #eee;
+    padding: 25px;
+    border-radius: 15px;
+    
+    /* التعديل المهم هنا: */
+    flex: 0 0 calc(33.33% - 20px); /* يحدد عرض الكارد بثلث المساحة بالضبط ناقص الفجوة */
+    min-width: 280px; /* لضمان عدم صغر الكارد جداً */
+    max-width: 350px; 
+    
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.card-item:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+
+.badge { width: 35px; height: 35px; border-radius: 50%; color: #fff; line-height: 35px; margin: 0 auto 15px; }
+.green { background: #28a745; } .red { background: #dc3545; } .orange { background: #fd7e14; }
+
+.avatar { width: 70px; height: 70px; border-radius: 50%; margin: 15px 0; }
+
+/* تنسيق النقاط */
+.dots-navigation { display: flex; justify-content: center; gap: 10px; margin-top: 30px; }
+.nav-point {
+    width: 12px; height: 12px; background: #ddd; border-radius: 50%; cursor: pointer; transition: 0.4s;
+}
+.nav-point.active {
+    background: #fd7e14; width: 30px; border-radius: 10px;
+}
+
+/* ريسونسيف للموبايل */
+@media (max-width: 768px) {
+    .opinion-view {
+        flex-direction: column; /* الكروت تحت بعض في الموبايل */
+        align-items: center;
+    }
+    .card-item { width: 90%; max-width: none; }
+}
+.news-section {
+    padding: 60px 20px;
+    background-color: #f4f7f6;
+    text-align: center;
+}
+
+.news-main-title { font-size: 2.2rem; color: #333; margin-bottom: 5px; }
+.news-description { color: #777; margin-bottom: 40px; }
+
+.news-grid {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap; /* عشان يشتغل ريسونسيف عالموبايل */
+    align-items: stretch;
+}
+
+.blog-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    flex: 1;
+    min-width: 300px;
+    max-width: 350px;
+    text-align: left;
+    transition: all 0.4s ease; /* سرعة حركة التفاعل */
+    border: 1px solid #eee;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* حركة الشدة (الظل) والارتفاع عند وضع الماوس */
+.blog-card:hover {
+    transform: translateY(-10px); /* يرتفع للأعلى قليلاً */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); /* ظل قوي وناعم بالأسفل */
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+}
+
+.image-container img { width: 100%; 
+    display: block; 
+}
+
+/* دائرة التاريخ الصغيرة */
+.date-badge {
+    position: absolute;
+    bottom: -15px;
+    right: 15px;
+    background: #e74c3c;
+    color: white;
+    padding: 8px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.2;
+    border: 3px solid #fff;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-content { padding: 25px 20px;
+flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+
+
+}
+
+.post-title { font-size: 1.2rem; margin-bottom: 15px; color: #333; transition: 0.3s; }
+.post-title.special-color { color: #e67e22; } /* اللون البرتقالي للكارد الأوسط */
+
+.blog-card:hover .post-title { color: #e67e22; } /* العنوان يتغير لونه عند الحوم فوق الكارد */
+
+.post-excerpt {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    /* يضمن أن النص يأخذ المساحة المتاحة ويدفع الفوتر للأسفل */
+    flex-grow: 1;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    /* تثبيت الفوتر في الأسفل دائماً */
+    margin-top: auto;
+}
+
+.author-name { font-size: 0.8rem; font-style: italic; color: #888; }
+
+.read-more-btn {
+    font-size: 0.85rem;
+    color: #e74c3c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.read-more-btn:hover { text-decoration: underline; }
+
+/* للموبايل: الكروت فوق بعض */
+@media (max-width: 768px) {
+    .news-grid { flex-direction: column; align-items: center; }
+    .blog-card { width: 100%; }
+}
+.view-all-container {
+    margin-top: 50px; /* مسافة بين الكروت والزر */
+    display: flex;
+    justify-content: center; /* توسيط الزر بالعرض */
+}
+
+.btn-view-all {
+    display: inline-block;
+    padding: 12px 35px;
+    background-color: #e74c3c; /* نفس لون الـ Date Badge والروابط */
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 50px; /* زوايا دائرية بالكامل */
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    border: 2px solid #e74c3c;
+    box-shadow: 0 4px 10px rgba(231, 76, 60, 0.2);
+}
+
+.btn-view-all:hover {
+    background-color: transparent;
+    color: #e74c3c;
+    transform: scale(1.05); /* تكبير بسيط جداً عند الحوم */
+    box-shadow: 0 6px 15px rgba(231, 76, 60, 0.3);
+}
+.reach-us-section {
+    padding: 80px 20px;
+    background-color: #f8f9fa;
+    text-align: center;
+}
+
+.reach-title { font-size: 2.5rem; margin-bottom: 5px; color: #333; }
+.reach-subtitle { color: #888; margin-bottom: 50px; font-size: 0.9rem; }
+
+.reach-container {
+    display: flex;
+    max-width: 1000px;
+    margin: 0 auto;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* لوحة المعلومات اليسرى */
+.info-side-panel {
+    flex: 1;
+    background: #f1f1f1; /* لون رمادي فاتح للخلفية كما بالصورة */
+    padding: 40px;
+    border-radius: 30px; /* زوايا دائرية كبيرة */
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.contact-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+}
+
+/* المربعات المائلة للأيقونات */
+.icon-box-skew {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    transform: rotate(45deg); /* تدوير المربع ليعطي شكل معين */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-box-skew i {
+    transform: rotate(-45deg); /* إعادة تدوير الأيقونة لتعتدل */
+    font-style: normal;
+    font-size: 1.2rem;
+}
+
+.orange-bg { background-color: #fff; border: 1px solid #ff9800; color: #ff9800; }
+.green-bg { background-color: #fff; border: 1px solid #4caf50; color: #4caf50; }
+.red-bg { background-color: #fff; border: 1px solid #f44336; color: #f44336; }
+
+.text-data strong { display: block; font-size: 1rem; color: #333; }
+.text-data span { font-size: 0.85rem; color: #777; }
+
+/* لوحة النموذج اليمنى */
+.form-side-panel {
+    flex: 1.5;
+    text-align: left;
+}
+
+.form-input, .form-textarea {
+    width: 100%;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background-color: #f1f1f1;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+.form-textarea {
+    height: 150px;
+    resize: none;
+}
+
+.send-message-btn {
+    background-color: #e74c3c;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.send-message-btn:hover {
+    background-color: #c0392b;
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+}
+
+/* ريسونسيف للموبايل */
+@media (max-width: 768px) {
+    .reach-container {
+        flex-direction: column;
+    }
+    .info-side-panel, .form-side-panel {
+        width: 100%;
+    }
+}
+/* --- قسم النيوزلتر --- */
+.newsletter-section {
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.newsletter-container {
+    background-color: #fdf0ed; /* اللون الوردي الفاتح */
+    width: 100%;
+    max-width: 1100px;
+    border-radius: 15px;
+    padding: 40px 60px; /* زيادة البادينج الجانبي */
+}
+
+.newsletter-content {
+    display: flex;
+    justify-content: space-between; /* توزيع المساحة بين النص والمدخلات */
+    align-items: center;
+    gap: 30px; /* مسافة كافية بين النص وصندوق الإدخال */
+}
+
+.newsletter-content .text {
+    flex: 1; /* يخلي النص ياخد المساحة المتاحة ويدفع الـ input للجهة الأخرى */
+}
+
+.newsletter-content .text h2 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 5px;
+    white-space: nowrap; /* يمنع العنوان من النزول لسطر جديد إذا كان المكان ضيق */
+}
+
+.newsletter-content .text p {
+    color: #777;
+    font-size: 15px;
+    margin: 0;
+}
+
+.input-group {
+    display: flex;
+    background: white;
+    padding: 6px;
+    border-radius: 50px;
+    flex: 1; /* يسمح له بالتمدد */
+    max-width: 500px; /* حد أقصى لعرض صندوق الإدخال */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.input-group input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    min-width: 0; /* ضروري جداً لمنع الـ input من كسر الـ flex */
+}
+
+.btn-subscribe {
+    background-color: #ff9d6e; 
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    white-space: nowrap; /* يمنع كلمة Subscribe من الانقسام */
+}
+
+/* تعديل بسيط للموبايل عشان ما يخرب الشكل */
+@media (max-width: 768px) {
+    .newsletter-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .input-group {
+        width: 100%;
+    }
+}
+
+/* --- قسم الفوتر --- */
+.main-footer {
+    padding: 80px 20px 40px;
+    position: relative;
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-col h2.logo {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.footer-col h2.logo span, .footer-col h3 span {
+    color: #ff9d6e;
+}
+
+.footer-col h3 {
+    font-size: 18px;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.footer-col p {
+    color: #777;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    text-decoration: none;
+    color: #777;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.footer-col ul li a::before {
+    content: ">";
+    margin-right: 10px;
+    font-size: 12px;
+}
+
+.footer-col ul li a:hover {
+    color: #ff9d6e;
+}
+
+/* الأيقونات الاجتماعية */
+.social-icons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.social-icons a {
+    width: 35px;
+    height: 35px;
+    background-color: #ff9d6e;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    transform: translateY(-3px);
+    background-color: #333;
+}
+
+/* زر الصعود */
+.scroll-top {
+    position: absolute;
+    right: 40px;
+    bottom: 40px;
+    background-color: #ff9d6e;
+    color: white;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 157, 110, 0.4);
+}
+
+/* التجاوب مع الموبايل */
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+    .newsletter-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+.scroll-top {
+    position: fixed; /* تغيير من absolute إلى fixed ليتحرك مع الشاشة */
+    right: 30px;
+    bottom: 30px;
+    background-color: #ff9d6e;
+    color: white;
+    width: 50px;
+    height: 50px;
+    display: none; /* مخفي افتراضياً */
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000; /* ليكون فوق كل العناصر */
+    transition: 0.3s;
+}
+
+.scroll-top:hover {
+    background-color: #333;
+    transform: translateY(-5px);
+}
+.footer-bottom {
+    padding: 30px 0;
+    text-align: center;
+    border-top: 1px solid #eee; /* خط خفيف يفصل الفوتر */
+    position: relative;
+    color: #777;
+    font-size: 14px;
+}
+
+.footer-bottom span {
+    color: #ff9d6e; /* نفس لون "Lilia" البرتقالي */
+    font-weight: bold;
+}
+#loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff; /* لون خلفية اللودر */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* عشان يغطي كل الموقع */
+    transition: opacity 0.5s, visibility 0.5s; /* حركة اختفاء ناعمة */
+}
+
+/* الكلاس اللي بضيفه الجافاسكريبت بعد التحميل */
+.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* تحريك النقاط الثلاث (Dots) */
+.loader-dots span {
+    width: 15px;
+    height: 15px;
+    margin: 0 5px;
+    background: #ff9d6e; /* لون اللودر البرتقالي */
+    border-radius: 50%;
+    display: inline-block;
+    animation: bounce 0.6s infinite alternate;
+}
+
+/* حركة النقاط (واحدة ورا الثانية) */
+.loader-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loader-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+    to { transform: translateY(-15px); }
+}
